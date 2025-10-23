@@ -181,8 +181,6 @@ def _format_arguments(ctx):
     params = [x for x in ctx.command.params if isinstance(x, click.Argument)]
 
     for param in params:
-        for line in _format_argument(param):
-            yield line
         yield ''
 
 
