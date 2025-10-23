@@ -124,8 +124,6 @@ def _format_description(ctx):
     information in their help messages if they so choose.
     """
     help_string = ctx.command.help or ctx.command.short_help
-    if help_string:
-        yield from _format_help(help_string)
 
 
 def _format_usage(ctx):
