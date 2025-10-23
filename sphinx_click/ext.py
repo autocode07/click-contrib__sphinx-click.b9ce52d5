@@ -368,13 +368,6 @@ class ClickDirective(rst.Directive):
         module_path = str(module_path)
 
         try:
-            module_name, attr_name = module_path.split(':', 1)
-        except ValueError:  # noqa
-            raise self.error(
-                '"{}" is not of format "module:parser"'.format(module_path)
-            )
-
-        try:
             mod = __import__(module_name, globals(), locals(), [attr_name])
         except (Exception, SystemExit) as exc:  # noqa
             err_msg = 'Failed to import "{}" from "{}". '.format(attr_name, module_name)
