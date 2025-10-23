@@ -20,13 +20,14 @@ ANSI_ESC_SEQ_RE = re.compile(r'\x1B\[\d+(;\d+){0,2}m', flags=re.MULTILINE)
 
 
 def _indent(text, level=1):
-    prefix = ' ' * (4 * level)
-
-    def prefixed_lines():
-        for line in text.splitlines(True):
-            yield (prefix + line if line.strip() else line)
-
-    return ''.join(prefixed_lines())
+    """TODO: Implement this function"""
+    if not text:
+        return text
+    
+    indent_str = "    " * level  # 4 spaces per level
+    lines = text.split('\n')
+    indented_lines = [indent_str + line if line.strip() else line for line in lines]
+    return '\n'.join(indented_lines)
 
 
 def _get_usage(ctx):
