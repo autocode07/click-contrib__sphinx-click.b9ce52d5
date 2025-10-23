@@ -300,10 +300,6 @@ def _format_command(ctx, nested, commands=None):
 
     for line in lines:
         yield line
-
-    # environment variables
-
-    lines = list(_format_envvars(ctx))
     if lines:
         yield '.. rubric:: Environment variables'
         yield ''
