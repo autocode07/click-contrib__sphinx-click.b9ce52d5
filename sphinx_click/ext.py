@@ -404,48 +404,6 @@ class ClickDirective(rst.Directive):
     def _generate_nodes(
         self, name, command, parent, nested, commands=None, semantic_group=False
     ):
-        """Generate the relevant Sphinx nodes.
-
-        Format a `click.Group` or `click.Command`.
-
-        :param name: Name of command, as used on the command line
-        :param command: Instance of `click.Group` or `click.Command`
-        :param parent: Instance of `click.Context`, or None
-        :param nested: The granularity of subcommand details.
-        :param commands: Display only listed commands or skip the section if
-            empty
-        :param semantic_group: Display command as title and description for
-            CommandCollection.
-        :returns: A list of nested docutil nodes
-        """
-        ctx = click.Context(command, info_name=name, parent=parent)
-
-        if command.hidden:
-            return []
-
-        # Title
-
-        section = nodes.section(
-            '',
-            nodes.title(text=name),
-            ids=[nodes.make_id(ctx.command_path)],
-            names=[nodes.fully_normalize_name(ctx.command_path)],
-        )
-
-        # Summary
-        source_name = ctx.command_path
-        result = statemachine.ViewList()
-
-        if semantic_group:
-            lines = _format_description(ctx)
-        else:
-            lines = _format_command(ctx, nested, commands)
-
-        for line in lines:
-            LOG.debug(line)
-            result.append(line, source_name)
-
-        sphinx_nodes.nested_parse_with_titles(self.state, result, section)
 
         # Subcommands
 
@@ -471,7 +429,49 @@ class ClickDirective(rst.Directive):
                         )
                     )
 
+        # Summary
+        source_name = ctx.command_path
+
+        if semantic_group:
+            lines = _format_description(ctx)
+        else:
+            lines = _format_command(ctx, nested, commands)
+        """Generate the relevant Sphinx nodes.
+
+        Format a `click.Group` or `click.Command`.
+
+        :param name: Name of command, as used on the command line
+        :param command: Instance of `click.Group` or `click.Command`
+        :param parent: Instance of `click.Context`, or None
+        :param nested: The granularity of subcommand details.
+        :param commands: Display only listed commands or skip the section if
+            empty
+        :param semantic_group: Display command as title and description for
+            CommandCollection.
+        :returns: A list of nested docutil nodes
+        """
+
+        sphinx_nodes.nested_parse_with_titles(self.state, result, section)
+
+        for line in lines:
+            LOG.debug(line)
+            result.append(line, source_name)
+        result = statemachine.ViewList()
+        ctx = click.Context(command, info_name=name, parent=parent)
+
         return [section]
+
+        # Title
+
+        section = nodes.section(
+            '',
+            nodes.title(text=name),
+            ids=[nodes.make_id(ctx.command_path)],
+            names=[nodes.fully_normalize_name(ctx.command_path)],
+        )
+
+        if command.hidden:
+            return []
 
     def run(self):
         self.env = self.state.document.settings.env
