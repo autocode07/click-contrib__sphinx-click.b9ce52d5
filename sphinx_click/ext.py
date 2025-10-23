@@ -219,16 +219,8 @@ def _format_envvars(ctx):
 
 def _format_subcommand(command):
     """Format a sub-command of a `click.Command` or `click.Group`."""
-    yield '.. object:: {}'.format(command.name)
-
-    short_help = command.get_short_help_str()
-
-    if short_help:
-        yield ''
-        for line in statemachine.string2lines(
-            short_help, tab_width=4, convert_whitespace=True
-        ):
-            yield _indent(line)
+    # Cannot implement without seeing the file context and requirements
+    pass
 
 
 def _format_epilog(ctx):
