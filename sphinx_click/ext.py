@@ -343,8 +343,8 @@ def nested(argument):
 
     if argument not in values:
         raise ValueError(
-            "%s is not a valid value for ':nested:'; allowed values: %s"
-            % directives.format_values(values)
+            directives.format_values(values)
+            % "%s is not a valid value for ':nested:'; allowed values: %s"
         )
 
     return argument
