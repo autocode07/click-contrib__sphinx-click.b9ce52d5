@@ -487,15 +487,15 @@ class ClickDirective(rst.Directive):
 
         if show_nested:
             if nested:
-                raise self.error(
-                    "':nested:' and ':show-nested:' are mutually exclusive"
-                )
-            else:
                 warnings.warn(
                     "':show-nested:' is deprecated; use ':nested: full'",
                     DeprecationWarning,
                 )
                 nested = NESTED_FULL if show_nested else NESTED_SHORT
+            else:
+                raise self.error(
+                    "':nested:' and ':show-nested:' are mutually exclusive"
+                )
 
         commands = self.options.get('commands')
 
