@@ -350,7 +350,7 @@ def nested(argument):
     return argument
 
 
-class ClickDirective(rst.Directive):
+class ClickDirective():
 
     has_content = False
     required_arguments = 1
